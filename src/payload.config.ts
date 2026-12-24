@@ -40,6 +40,8 @@ export default buildConfig({
       url: process.env.DATABASE_URL || 'file:./data/latent.db',
       authToken: process.env.DATABASE_AUTH_TOKEN,
     },
+    // Schema changes go through migrations everywhere (npm run migrate:create).
+    push: false,
     prodMigrations: migrations,
   }),
   sharp,
