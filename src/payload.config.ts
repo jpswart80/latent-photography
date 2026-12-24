@@ -37,8 +37,8 @@ export default buildConfig({
   db: sqliteAdapter({
     // Local: a file. Production: a Turso (libSQL) URL plus its auth token.
     client: {
-      url: process.env.DATABASE_URL || 'file:./data/latent.db',
-      authToken: process.env.DATABASE_AUTH_TOKEN,
+      url: process.env.DATABASE_URL || process.env.TURSO_DATABASE_URL || 'file:./data/latent.db',
+      authToken: process.env.DATABASE_AUTH_TOKEN || process.env.TURSO_AUTH_TOKEN,
     },
     // Schema changes go through migrations everywhere (npm run migrate:create).
     push: false,
