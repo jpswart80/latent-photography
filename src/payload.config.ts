@@ -57,7 +57,7 @@ export default buildConfig({
           // Serve straight from the bucket's public domain, not through the app.
           disablePayloadAccessControl: true,
           generateFileURL: ({ filename, prefix }) =>
-            `${r2Public}/${prefix ? `${prefix}/` : ''}${filename}`,
+            `${r2Public}/${prefix ? `${prefix}/` : ''}${encodeURIComponent(filename)}`,
         },
       },
       bucket: process.env.R2_BUCKET || '',
