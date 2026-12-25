@@ -1,13 +1,16 @@
 import type { CollectionConfig } from 'payload'
 
 import { revalidateSite } from '../lib/revalidate'
+import { NOT_USED } from '../lib/usage'
 
 export const Media: CollectionConfig = {
   slug: 'media',
   labels: { singular: 'Photo', plural: 'Photos' },
   admin: {
     group: 'Content',
-    description: 'Every photo on the site. Set the focal point so crops keep the subject in frame.',
+    description:
+      'Every photo on the site. Set the focal point so crops keep the subject in frame. Deleting a photo also deletes its files from the bucket.',
+    defaultColumns: ['filename', 'alt', 'usedIn', 'updatedAt'],
   },
   access: { read: () => true },
   hooks: { afterChange: [revalidateSite], afterDelete: [revalidateSite] },
@@ -18,6 +21,18 @@ export const Media: CollectionConfig = {
       type: 'text',
       required: true,
       admin: { description: 'What is in the photo, for screen readers. One short sentence.' },
+    },
+    {
+      name: 'usedIn',
+      label: 'Used in',
+      type: 'text',
+      hasMany: true,
+      defaultValue: [NOT_USED],
+      admin: {
+        readOnly: true,
+        position: 'sidebar',
+        description: 'Where this photo appears. Updates by itself when galleries, Home or Pricing change.',
+      },
     },
   ],
   upload: {

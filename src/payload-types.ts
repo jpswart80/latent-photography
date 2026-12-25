@@ -170,7 +170,7 @@ export interface Gallery {
   createdAt: string;
 }
 /**
- * Every photo on the site. Set the focal point so crops keep the subject in frame.
+ * Every photo on the site. Set the focal point so crops keep the subject in frame. Deleting a photo also deletes its files from the bucket.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
@@ -181,6 +181,10 @@ export interface Media {
    * What is in the photo, for screen readers. One short sentence.
    */
   alt: string;
+  /**
+   * Where this photo appears. Updates by itself when galleries, Home or Pricing change.
+   */
+  usedIn?: string[] | null;
   prefix?: string | null;
   _objectKey?: string | null;
   updatedAt: string;
@@ -362,6 +366,7 @@ export interface GalleriesSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  usedIn?: T;
   prefix?: T;
   _objectKey?: T;
   updatedAt?: T;

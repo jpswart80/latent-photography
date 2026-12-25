@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { revalidateSite } from '../lib/revalidate'
+import { syncUsageHook } from '../lib/usage'
 
 export const Galleries: CollectionConfig = {
   slug: 'galleries',
@@ -12,7 +13,10 @@ export const Galleries: CollectionConfig = {
     description: 'Drag rows to change the order galleries appear in across the site.',
   },
   access: { read: () => true },
-  hooks: { afterChange: [revalidateSite], afterDelete: [revalidateSite] },
+  hooks: {
+    afterChange: [revalidateSite, syncUsageHook],
+    afterDelete: [revalidateSite, syncUsageHook],
+  },
   fields: [
     {
       type: 'row',
