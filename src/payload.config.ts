@@ -48,6 +48,9 @@ export default buildConfig({
   plugins: [
     s3Storage({
       enabled: r2,
+      // Keep the storage columns in the schema even without R2, so local and
+      // production databases (and their migrations) stay the same.
+      alwaysInsertFields: true,
       collections: {
         media: {
           prefix: 'media',
