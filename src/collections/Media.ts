@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
+import { batchName } from '../lib/batchName'
 import { revalidateSite } from '../lib/revalidate'
 import { NOT_USED } from '../lib/usage'
 
@@ -13,8 +14,24 @@ export const Media: CollectionConfig = {
     defaultColumns: ['filename', 'alt', 'usedIn', 'updatedAt'],
   },
   access: { read: () => true },
-  hooks: { afterChange: [revalidateSite], afterDelete: [revalidateSite] },
+  hooks: {
+    beforeOperation: [batchName],
+    afterChange: [revalidateSite],
+    afterDelete: [revalidateSite],
+  },
   fields: [
+    {
+      name: 'nameAs',
+      label: 'Name files as',
+      type: 'text',
+      // Only used while uploading, never stored.
+      virtual: true,
+      admin: {
+        placeholder: 'Gallery 06',
+        description:
+          'Optional. Renames the uploaded file to this plus a number, like gallery-06-001. In a bulk upload, set it once with Edit all.',
+      },
+    },
     {
       name: 'alt',
       label: 'Description',
@@ -30,7 +47,9 @@ export const Media: CollectionConfig = {
       defaultValue: [NOT_USED],
       admin: {
         readOnly: true,
+        disableBulkEdit: true,
         position: 'sidebar',
+        components: { Cell: '/components/admin/UsedInCell#UsedInCell' },
         description: 'Where this photo appears. Updates by itself when galleries, Home or Pricing change.',
       },
     },

@@ -178,6 +178,10 @@ export interface Gallery {
 export interface Media {
   id: number;
   /**
+   * Optional. Renames the uploaded file to this plus a number, like gallery-06-001. In a bulk upload, set it once with Edit all.
+   */
+  nameAs?: string | null;
+  /**
    * What is in the photo, for screen readers. One short sentence.
    */
   alt: string;
@@ -365,6 +369,7 @@ export interface GalleriesSelect<T extends boolean = true> {
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
+  nameAs?: T;
   alt?: T;
   usedIn?: T;
   prefix?: T;
