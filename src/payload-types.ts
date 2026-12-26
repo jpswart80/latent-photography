@@ -144,16 +144,22 @@ export interface Gallery {
   category: string;
   date: string;
   /**
+   * Pick several photos at once, or upload new ones. On save they move to the end of Photos below.
+   */
+  addPhotos?: (number | Media)[] | null;
+  /**
    * In order. The masonry fills left to right, shortest column first.
    */
-  photos: {
-    image: number | Media;
-    /**
-     * The tile shape in the masonry.
-     */
-    shape?: ('original' | '1.5' | '1.25' | '1.2' | '1' | '0.6667') | null;
-    id?: string | null;
-  }[];
+  photos?:
+    | {
+        image: number | Media;
+        /**
+         * The tile shape in the masonry.
+         */
+        shape?: ('original' | '1.5' | '1.25' | '1.2' | '1' | '0.6667') | null;
+        id?: string | null;
+      }[]
+    | null;
   /**
    * Thumbnail in the menu. Defaults to the first photo.
    */
@@ -351,6 +357,7 @@ export interface GalleriesSelect<T extends boolean = true> {
   slug?: T;
   category?: T;
   date?: T;
+  addPhotos?: T;
   photos?:
     | T
     | {

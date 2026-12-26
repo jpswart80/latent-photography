@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
+import { addPhotos } from '../lib/addPhotos'
 import { revalidateSite } from '../lib/revalidate'
 import { syncUsageHook } from '../lib/usage'
 
@@ -14,6 +15,7 @@ export const Galleries: CollectionConfig = {
   },
   access: { read: () => true },
   hooks: {
+    beforeValidate: [addPhotos],
     afterChange: [revalidateSite, syncUsageHook],
     afterDelete: [revalidateSite, syncUsageHook],
   },
@@ -45,10 +47,27 @@ export const Galleries: CollectionConfig = {
       ],
     },
     {
+      name: 'addPhotos',
+      label: 'Add photos',
+      type: 'upload',
+      relationTo: 'media',
+      hasMany: true,
+      virtual: true,
+      admin: {
+        // Virtual fields are read-only in the admin unless told otherwise.
+        readOnly: false,
+        description:
+          'Pick several photos at once, or upload new ones. On save they move to the end of Photos below.',
+      },
+    },
+    {
       name: 'photos',
       type: 'array',
-      required: true,
-      minRows: 1,
+      // Not `required`, so a new gallery can be saved with only "Add photos" filled.
+      validate: (value: unknown, { data }: { data: Partial<{ addPhotos: unknown[] }> }) =>
+        (Array.isArray(value) && value.length) || data?.addPhotos?.length
+          ? true
+          : 'Add at least one photo.',
       labels: { singular: 'Photo', plural: 'Photos' },
       admin: { description: 'In order. The masonry fills left to right, shortest column first.' },
       fields: [

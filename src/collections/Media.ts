@@ -27,6 +27,8 @@ export const Media: CollectionConfig = {
       // Only used while uploading, never stored.
       virtual: true,
       admin: {
+        // Virtual fields are read-only in the admin unless told otherwise.
+        readOnly: false,
         placeholder: 'Gallery 06',
         description:
           'Optional. Renames the uploaded file to this plus a number, like gallery-06-001. In a bulk upload, set it once with Edit all.',
