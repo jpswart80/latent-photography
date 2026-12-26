@@ -51,7 +51,7 @@ export function Header({ galleries, whatsapp }: { galleries: MenuGallery[]; what
       const gallery = document.querySelector('[data-gallery]')
       if (hero) {
         const main = hero.closest('main')
-        less = hero.getBoundingClientRect().bottom < vh * 0.5 && (main?.getBoundingClientRect().bottom ?? 0) > vh * 0.75
+        less = scrollY >= 24 && (main?.getBoundingClientRect().bottom ?? 0) > vh * 0.75
       } else if (gallery) {
         less = scrollY >= 24 && gallery.getBoundingClientRect().bottom > vh + 8
       }

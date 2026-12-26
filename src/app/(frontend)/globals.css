@@ -174,6 +174,15 @@ html[data-head='less'] .navw:has([aria-expanded='true'], :focus-visible) { trans
   .st-photo { flex: none !important; width: 62%; margin-left: var(--inset); }
 }
 
+/* Phones: the pause control turns into a round chip level with the scroll chip, which keeps clear of it. */
+.hero-motion-icon { display: none; }
+@media (max-width: 699px) {
+  .hero-hint { padding: 0 calc(var(--pad-x) + 52px); }
+  .hero-motion { width: 44px; height: 44px; justify-content: center; border-radius: 999px; background: var(--nav); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .hero-motion-text { display: none; }
+  .hero-motion-icon { display: block; }
+}
+
 /* ---------- Gallery ---------- */
 .sides { --small: 0.72; --lift: -16px; --under: -12px; position: sticky; top: var(--top); height: 0; z-index: 19; }
 .sides-in { padding: 0 var(--top); display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
@@ -185,7 +194,14 @@ html[data-head='less'] .navw:has([aria-expanded='true'], :focus-visible) { trans
 }
 .side:first-child { transform-origin: 0 0; }
 .side:last-child { transform-origin: 100% 0; }
-@media (max-width: 940px) { .sides { top: calc(var(--top) + 62px); } .side { height: 40px; padding: 0 16px; } }
+/* Phones and tablets: no room beside the bar, so the name and type sit in the page above the photos. */
+@media (max-width: 940px) {
+  .sides { position: static; height: auto; padding: calc(var(--top) + 62px) 0 12px; }
+  .sides-in { padding: 0 var(--inset); align-items: baseline; }
+  .side { height: auto; padding: 0; background: none; backdrop-filter: none; white-space: normal; }
+  .side:last-child { color: var(--body); white-space: nowrap; }
+  .sides .side { opacity: 1 !important; transform: none !important; pointer-events: auto !important; }
+}
 .sides[data-away='yes'] .side { opacity: 0; transform: translateY(-16px); pointer-events: none; }
 html[data-head='less'] .sides[data-away='no'] .side { transform: translateY(calc(var(--lift) + var(--under))) scale(var(--small)); }
 @media (hover: hover) { html[data-head='less'] .sides[data-away='no'] .side:hover { transform: none; } }

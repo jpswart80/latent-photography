@@ -443,7 +443,7 @@ export function Hero({ photos, heading, line, whatsapp }: Props) {
             </div>
           )}
 
-          <div ref={hint} style={{ position: 'absolute', left: 0, right: 0, top: wallH - 68, display: 'flex', justifyContent: 'center', pointerEvents: 'none', opacity: still ? 1 : 0 }}>
+          <div ref={hint} className="hero-hint" style={{ position: 'absolute', left: 0, right: 0, top: wallH - 68, display: 'flex', justifyContent: 'center', pointerEvents: 'none', opacity: still ? 1 : 0 }}>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, height: 44, padding: '0 20px 0 16px', borderRadius: 22, background: 'var(--nav)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', fontSize: 14, lineHeight: 1, letterSpacing: 0.2, whiteSpace: 'nowrap' }}>
               <svg aria-hidden="true" width="16" height="24" viewBox="0 0 16 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" style={{ flex: 'none', display: 'block' }}>
                 <rect x="1" y="1" width="14" height="22" rx="7" />
@@ -457,12 +457,16 @@ export function Hero({ photos, heading, line, whatsapp }: Props) {
             <button
               ref={motion}
               type="button"
-              className="textbtn"
+              className="textbtn hero-motion"
               aria-pressed={paused}
+              aria-label={paused ? 'Play motion' : 'Pause motion'}
               onClick={() => setPaused(!paused)}
-              style={{ position: 'absolute', right: 'var(--pad-x)', top: vh - (vp.vw < 700 ? 60 : 62), opacity: 0, visibility: 'hidden', fontSize: 12, letterSpacing: 0.25 }}
+              style={{ position: 'absolute', right: 'var(--pad-x)', top: vh - (vp.vw < 700 ? 68 : 62), opacity: 0, visibility: 'hidden', fontSize: 12, letterSpacing: 0.25 }}
             >
-              <Roll>{paused ? 'PLAY MOTION' : 'PAUSE MOTION'}</Roll>
+              <span className="hero-motion-text"><Roll>{paused ? 'PLAY MOTION' : 'PAUSE MOTION'}</Roll></span>
+              <svg className="hero-motion-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+                {paused ? <path d="M3.5 1.8v10.4L12 7z" /> : <><rect x="3" y="2" width="2.6" height="10" rx="0.6" /><rect x="8.4" y="2" width="2.6" height="10" rx="0.6" /></>}
+              </svg>
             </button>
           )}
 
