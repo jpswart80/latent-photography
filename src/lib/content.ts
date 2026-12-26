@@ -98,7 +98,13 @@ const toGallery = (g: GalleryDoc): Gallery => {
 
 export const getGalleries = cache(async (): Promise<Gallery[]> => {
   const p = await payload()
-  const res = await p.find({ collection: 'galleries', sort: '_order', depth: 1, limit: 200 })
+  const res = await p.find({
+    collection: 'galleries',
+    where: { _status: { equals: 'published' } },
+    sort: '_order',
+    depth: 1,
+    limit: 200,
+  })
   return res.docs.map(toGallery).filter((g) => g.photos.length > 0)
 })
 

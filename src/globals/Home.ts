@@ -1,5 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
+import { drafts } from '../lib/drafts'
 import { revalidateSite } from '../lib/revalidate'
 import { syncUsageHook } from '../lib/usage'
 
@@ -7,6 +8,7 @@ export const Home: GlobalConfig = {
   slug: 'home',
   admin: { group: 'Pages' },
   access: { read: () => true },
+  versions: drafts,
   hooks: { afterChange: [revalidateSite, syncUsageHook] },
   fields: [
     {

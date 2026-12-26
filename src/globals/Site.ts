@@ -1,5 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
+import { drafts } from '../lib/drafts'
 import { revalidateSite } from '../lib/revalidate'
 
 export const Site: GlobalConfig = {
@@ -7,6 +8,7 @@ export const Site: GlobalConfig = {
   label: 'Contact & footer',
   admin: { group: 'Pages' },
   access: { read: () => true },
+  versions: drafts,
   hooks: { afterChange: [revalidateSite] },
   fields: [
     {

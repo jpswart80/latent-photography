@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { addPhotos } from '../lib/addPhotos'
+import { drafts, publishedOrEditor } from '../lib/drafts'
 import { revalidateSite } from '../lib/revalidate'
 import { syncUsageHook } from '../lib/usage'
 
@@ -13,7 +14,8 @@ export const Galleries: CollectionConfig = {
     defaultColumns: ['title', 'category', 'date', 'updatedAt'],
     description: 'Drag rows to change the order galleries appear in across the site.',
   },
-  access: { read: () => true },
+  access: { read: publishedOrEditor },
+  versions: drafts,
   hooks: {
     beforeValidate: [addPhotos],
     afterChange: [revalidateSite, syncUsageHook],

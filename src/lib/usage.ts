@@ -23,13 +23,44 @@ export async function syncUsage(payload: Payload, req?: PayloadRequest) {
     usage.get(key)!.add(label)
   }
 
-  const galleries = await payload.find({ collection: 'galleries', depth: 0, limit: 0, pagination: false, req })
-  for (const g of galleries.docs) {
+  // Live galleries count under their name. Unpublished work (a new draft gallery, or
+  // draft edits to a live one) counts as "<name> (draft)" for photos not already live there.
+  const live = await payload.find({
+    collection: 'galleries',
+    where: { _status: { equals: 'published' } },
+    depth: 0,
+    limit: 0,
+    pagination: false,
+    req,
+  })
+  const latest = await payload.find({
+    collection: 'galleries',
+    draft: true,
+    where: { _status: { equals: 'draft' } },
+    depth: 0,
+    limit: 0,
+    pagination: false,
+    req,
+  })
+  const liveLabels = new Map<string, string>()
+  const addGallery = (g: (typeof live.docs)[number], label: string, skip?: Set<string>) => {
+    for (const v of [...(g.photos ?? []).map((row) => row.image), g.cover, g.previewSmall, g.previewLarge]) {
+      const id = idOf(v)
+      if (id == null || skip?.has(String(id))) continue
+      add(id, label)
+    }
+  }
+  for (const g of live.docs) {
     const label = g.title || `Gallery ${g.slug}`
-    for (const row of g.photos ?? []) add(row.image, label)
-    add(g.cover, label)
-    add(g.previewSmall, label)
-    add(g.previewLarge, label)
+    liveLabels.set(String(g.id), label)
+    addGallery(g, label)
+  }
+  for (const g of latest.docs) {
+    const label = `${g.title || liveLabels.get(String(g.id)) || `Gallery ${g.slug ?? g.id}`} (draft)`
+    const liveIds = new Set(
+      [...usage.entries()].filter(([, labels]) => labels.has(liveLabels.get(String(g.id)) ?? '')).map(([id]) => id),
+    )
+    addGallery(g, label, liveIds)
   }
 
   const home = await payload.findGlobal({ slug: 'home', depth: 0, req })
