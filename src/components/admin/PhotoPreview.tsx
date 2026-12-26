@@ -1,5 +1,6 @@
 'use client'
 
+import { Link, useConfig, useListDrawerContext } from '@payloadcms/ui'
 import type { DefaultCellComponentProps } from 'payload'
 import { type MouseEvent, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -22,9 +23,11 @@ const stop = (event: MouseEvent) => {
   event.stopPropagation()
 }
 
-export function PhotoPreviewCell({ rowData }: DefaultCellComponentProps) {
-  const photo = rowData as Photo
+export function PhotoPreviewCell({ rowData, link, collectionSlug }: DefaultCellComponentProps) {
+  const photo = rowData as Photo & { id?: number | string }
   const [open, setOpen] = useState(false)
+  const { drawerSlug, onSelect } = useListDrawerContext()
+  const { config } = useConfig()
   const full = photo.sizes?.xlarge?.url || photo.sizes?.large?.url || photo.url
   const thumb = photo.sizes?.thumb?.url || photo.url
 
@@ -43,24 +46,59 @@ export function PhotoPreviewCell({ rowData }: DefaultCellComponentProps) {
 
   if (!full) return null
 
-  return (
-    <>
+  const image = thumb ? <img src={thumb} alt="" /> : null
+  const openPreview = (event: MouseEvent) => {
+    stop(event)
+    setOpen(true)
+  }
+
+  // Payload makes the first column the one you click to open (list) or pick (picker).
+  // If this column ends up first, keep that job on the thumbnail and preview from the icon.
+  let thumbnail
+  if (link && drawerSlug) {
+    thumbnail = (
       <button
         type="button"
-        className="photo-preview__trigger"
-        aria-label={`Preview ${photo.filename ?? 'photo'}`}
-        onClick={(event) => {
-          stop(event)
-          setOpen(true)
-        }}
+        className="photo-preview__thumb"
+        aria-label={`Choose ${photo.filename ?? 'photo'}`}
+        onClick={() => onSelect?.({ collectionSlug, doc: photo as never, docID: photo.id as never })}
       >
-        {thumb ? <img src={thumb} alt="" /> : null}
-        <span className="photo-preview__icon" aria-hidden="true">
-          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5">
+        {image}
+      </button>
+    )
+  } else if (link) {
+    thumbnail = (
+      <Link
+        className="photo-preview__thumb"
+        aria-label={`Edit ${photo.filename ?? 'photo'}`}
+        href={`${config.routes.admin}/collections/${collectionSlug}/${photo.id}`}
+      >
+        {image}
+      </Link>
+    )
+  } else {
+    thumbnail = (
+      <button type="button" className="photo-preview__thumb photo-preview__thumb--zoom" tabIndex={-1} onClick={openPreview}>
+        {image}
+      </button>
+    )
+  }
+
+  return (
+    <>
+      <span className="photo-preview__trigger">
+        {thumbnail}
+        <button
+          type="button"
+          className="photo-preview__icon"
+          aria-label={`Preview ${photo.filename ?? 'photo'}`}
+          onClick={openPreview}
+        >
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
             <path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9" />
           </svg>
-        </span>
-      </button>
+        </button>
+      </span>
       {open
         ? createPortal(
             <div

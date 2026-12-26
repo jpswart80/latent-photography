@@ -11,7 +11,7 @@ export const Media: CollectionConfig = {
     group: 'Content',
     description:
       'Every photo on the site. Set the focal point so crops keep the subject in frame. Deleting a photo also deletes its files from the bucket.',
-    defaultColumns: ['preview', 'filename', 'alt', 'usedIn', 'updatedAt'],
+    defaultColumns: ['filename', 'preview', 'alt', 'usedIn', 'updatedAt'],
   },
   access: { read: () => true },
   hooks: {
