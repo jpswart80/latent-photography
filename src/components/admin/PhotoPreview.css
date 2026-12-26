@@ -1,0 +1,77 @@
+/* Uses the admin's own theme variables, so it follows light and dark mode. */
+.photo-preview__trigger {
+  position: relative;
+  display: block;
+  inline-size: calc(var(--base) * 3);
+  block-size: calc(var(--base) * 3);
+  padding: 0;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: var(--style-radius-s);
+  background: var(--theme-elevation-50);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.photo-preview__trigger img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.photo-preview__icon {
+  position: absolute;
+  inset: auto 2px 2px auto;
+  display: grid;
+  place-items: center;
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: var(--style-radius-s);
+  background: var(--theme-elevation-0);
+  color: var(--theme-text);
+  opacity: 0.85;
+}
+
+.photo-preview__trigger:hover .photo-preview__icon,
+.photo-preview__trigger:focus-visible .photo-preview__icon {
+  opacity: 1;
+}
+
+.photo-preview__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: var(--base);
+  padding: calc(var(--base) * 2);
+  background: color-mix(in srgb, var(--theme-bg) 92%, transparent);
+  cursor: zoom-out;
+}
+
+.photo-preview__image {
+  justify-self: center;
+  align-self: center;
+  max-inline-size: 100%;
+  max-block-size: calc(100vh - var(--base) * 7);
+  object-fit: contain;
+}
+
+.photo-preview__bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--base) * 1.5);
+  color: var(--theme-elevation-800);
+  cursor: default;
+}
+
+.photo-preview__bar a,
+.photo-preview__bar button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--theme-text);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

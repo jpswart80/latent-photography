@@ -11,7 +11,7 @@ export const Media: CollectionConfig = {
     group: 'Content',
     description:
       'Every photo on the site. Set the focal point so crops keep the subject in frame. Deleting a photo also deletes its files from the bucket.',
-    defaultColumns: ['filename', 'alt', 'usedIn', 'updatedAt'],
+    defaultColumns: ['preview', 'filename', 'alt', 'usedIn', 'updatedAt'],
   },
   access: { read: () => true },
   hooks: {
@@ -20,6 +20,16 @@ export const Media: CollectionConfig = {
     afterDelete: [revalidateSite],
   },
   fields: [
+    {
+      // List column only: a thumbnail that opens the photo full size.
+      name: 'preview',
+      label: 'Preview',
+      type: 'ui',
+      admin: {
+        disableBulkEdit: true,
+        components: { Cell: '/components/admin/PhotoPreview#PhotoPreviewCell' },
+      },
+    },
     {
       name: 'nameAs',
       label: 'Name files as',
