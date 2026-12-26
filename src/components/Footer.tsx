@@ -10,7 +10,7 @@ export function Footer({ site, galleries }: { site: Site; galleries: Pick<Galler
   const year = new Date().getFullYear()
   return (
     <footer style={{ padding: '6px 12px 12px', display: 'flex', flexDirection: 'column', gap: 6, background: 'var(--bg)' }}>
-      <div className="fgrid">
+      <div className="fgrid contain">
         <div className="fcell" style={{ alignItems: 'flex-start', justifyContent: 'space-between', gap: 24 }}>
           <Link href="/" aria-label="Latent Photography, home" style={{ display: 'block', maxWidth: '100%' }}>
             <Wordmark label={null} style={{ width: 171, maxWidth: '100%', height: 'auto' }} />

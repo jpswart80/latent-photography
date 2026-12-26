@@ -27,7 +27,7 @@ export default async function HomePage() {
 
       <SelectedWork rows={rows} initial={initial} />
 
-      <section aria-labelledby="studio-h" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, padding: '0 6px', margin: 'var(--gap-section) 0' }}>
+      <section aria-labelledby="studio-h" className="contain" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, padding: '0 6px', marginBlock: 'var(--gap-section)' }}>
         <div style={{ flex: '1 1 420px', minWidth: 0, padding: '4px var(--inset)', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 24 }}>
           <div className="label" style={{ color: 'var(--muted)' }}>{home.studioLabel || 'THE STUDIO'}</div>
           <h2 id="studio-h" className="h1" style={{ maxWidth: 520 }}>{home.studioHeading}</h2>
@@ -35,7 +35,7 @@ export default async function HomePage() {
         <div className="st-pair" style={{ flex: '1.35 1 560px', minWidth: 0, display: 'flex', gap: 6 }}>
           {studio && (
             <div className="st-photo" style={{ flex: '0.8 1 0', minWidth: 0 }}>
-              <img src={studio.src} srcSet={studio.srcSet} sizes="(max-width: 700px) 62vw, 25vw" alt={studio.alt} loading="lazy" draggable={false} style={{ width: '100%', borderRadius: 6, aspectRatio: '2 / 3', objectFit: 'cover', objectPosition: studio.pos }} />
+              <img src={studio.src} srcSet={studio.srcSet} sizes="(max-width: 700px) 62vw, min(25vw, 360px)" alt={studio.alt} loading="lazy" draggable={false} style={{ width: '100%', borderRadius: 6, aspectRatio: '2 / 3', objectFit: 'cover', objectPosition: studio.pos }} />
             </div>
           )}
           <div style={{ flex: '1.25 1 0', minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>

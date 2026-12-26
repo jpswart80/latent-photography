@@ -21,7 +21,7 @@ export function SelectedWork({ rows, initial }: { rows: WorkRow[]; initial: numb
   if (!w) return null
   const num = (i: number) => String(i + 1).padStart(2, '0')
   return (
-    <section aria-labelledby="work-h" style={{ borderRadius: 6, background: 'var(--panel)', display: 'flex', flexWrap: 'wrap', gap: 6, padding: 6 }}>
+    <section aria-labelledby="work-h" className="contain" style={{ borderRadius: 6, background: 'var(--panel)', display: 'flex', flexWrap: 'wrap', gap: 6, padding: 6 }}>
       <div style={{ flex: '1 1 420px', minWidth: 0, padding: '42px var(--inset)', display: 'flex', flexDirection: 'column', gap: 40 }}>
         <h2 id="work-h" className="h1">Selected work</h2>
         <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column' }}>
@@ -47,7 +47,7 @@ export function SelectedWork({ rows, initial }: { rows: WorkRow[]; initial: numb
         <Link href={w.href} aria-label={`Open ${w.title}`} tabIndex={-1} style={{ display: 'flex', gap: 6, height: 'clamp(360px, 44vw, 640px)' }}>
           {w.preview.map((p, k) => (
             <div key={`${at}-${k}`} className="fade" style={{ flex: `${k === 0 ? 0.8 : 1.25} 1 0`, minWidth: 0, borderRadius: 6, overflow: 'hidden' }}>
-              <img src={p.src} srcSet={p.srcSet} sizes="(max-width: 980px) 60vw, 40vw" alt={p.alt} draggable={false} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: p.pos }} />
+              <img src={p.src} srcSet={p.srcSet} sizes="(max-width: 980px) 60vw, min(40vw, 580px)" alt={p.alt} draggable={false} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: p.pos }} />
             </div>
           ))}
         </Link>

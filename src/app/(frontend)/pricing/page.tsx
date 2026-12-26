@@ -10,10 +10,10 @@ export default async function PricingPage() {
   const photo = toPhoto(pricing.photo)
   return (
     <main style={{ padding: 'calc(var(--top) + 62px) 6px 6px', display: 'flex', flexDirection: 'column', gap: 6 }}>
-      <section className="quote">
+      <section className="quote contain">
         <div className="quote-photo">
           {photo && (
-            <img src={photo.src} srcSet={photo.srcSet} sizes="(max-width: 900px) 100vw, 50vw" alt={photo.alt} draggable={false} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: photo.pos }} />
+            <img src={photo.src} srcSet={photo.srcSet} sizes="(max-width: 900px) 100vw, min(50vw, 720px)" alt={photo.alt} draggable={false} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: photo.pos }} />
           )}
         </div>
         <div style={{ borderRadius: 6, background: 'var(--panel)', padding: 'clamp(32px, 4.4vw, 64px) clamp(24px, 4.4vw, 64px)', display: 'flex', flexDirection: 'column', gap: 36 }}>
