@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { batchName } from '../lib/batchName'
+import { deleteRawClientUpload, rememberClientUpload } from '../lib/clientUpload'
 import { revalidateSite } from '../lib/revalidate'
 import { NOT_USED } from '../lib/usage'
 
@@ -15,8 +16,9 @@ export const Media: CollectionConfig = {
   },
   access: { read: () => true },
   hooks: {
-    beforeOperation: [batchName],
-    afterChange: [revalidateSite],
+    // rememberClientUpload runs before batchName renames the file.
+    beforeOperation: [rememberClientUpload, batchName],
+    afterChange: [deleteRawClientUpload, revalidateSite],
     afterDelete: [revalidateSite],
   },
   fields: [
