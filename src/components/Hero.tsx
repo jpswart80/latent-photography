@@ -24,8 +24,6 @@ const SPOTS: [number, number][] = [
   [0.183, 1.061], [-0.664, -0.513], [0.601, -0.05], [-0.669, 0.724], [0.003, -0.749], [0.762, 0.838],
   [-0.892, -0.082], [0.524, -0.399], [-0.185, 1.025], [-0.429, -0.681], [0.548, 0.15], [-0.846, 0.435],
 ]
-// After every photo has had a print, these fill the rest of the tunnel (canvas order).
-const REPEATS = [1, 0, 5, 4, 3, 14, 8, 2, 11, 7, 10, 9, 15]
 const STEP = 165
 const LEN = SPOTS.length * STEP
 const ENTER = 1.7
@@ -68,7 +66,9 @@ function waveLine(i: number, p: number) {
 
 export function Hero({ photos, heading, line, whatsapp }: Props) {
   const n = photos.length
-  const tiles = SPOTS.map(([u, v], i) => ({ u, v, z: i * STEP, shot: i < n ? i : (n >= 16 ? REPEATS[(i - n) % REPEATS.length] : i) % n }))
+  // With fewer photos than spots, the spare spots repeat a photo from half the set away,
+  // so a repeat never lands near its first appearance (the tunnel loops end to start).
+  const tiles = SPOTS.map(([u, v], i) => ({ u, v, z: i * STEP, shot: i < n ? i : (i + Math.floor(n / 2)) % n }))
   const wa = `https://wa.me/${whatsapp.replace(/\D/g, '')}`
 
   // live: the full flight. false: reduced motion, a still arrangement. null: not measured yet.
